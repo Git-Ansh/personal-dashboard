@@ -1,0 +1,13 @@
+{
+  "name": "personal-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static personal dashboard — Vercel deploy health, Indeed job pipeline, Gmail triage.",
+  "scripts": {
+    "build": "node build/build.mjs --mode plain",
+    "build:encrypted": "node build/build.mjs --mode encrypted",
+    "build:demo": "node build/build.mjs --mode plain --data data/example.snapshot.json --out dist/demo.html",
+    "check": "node build/check.mjs"
+  }
+}

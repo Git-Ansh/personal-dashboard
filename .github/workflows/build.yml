@@ -1,0 +1,33 @@
+# Builds the DEMO dashboard only — placeholder data, safe to run publicly.
+#
+# This workflow deliberately does NOT build or publish the real dashboard.
+# Doing that from CI would mean putting DASHBOARD_PASSPHRASE into repository
+# secrets, and publishing the result to a public URL. Read docs/SECURITY.md
+# before changing that.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Guard against leaked data
+        run: node build/check.mjs
+
+      - name: Build demo (placeholder data)
+        run: node build/build.mjs --mode plain --data data/example.snapshot.json --out dist/demo.html
+
+      - name: Upload demo artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo
+          path: dist/demo.html

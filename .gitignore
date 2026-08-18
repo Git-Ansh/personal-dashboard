@@ -1,0 +1,20 @@
+# ── Sensitive: never commit ────────────────────────────────────────────
+# Real snapshot data contains email subjects, billing state, job-search
+# activity and private repo names. It must never enter git history.
+data/*.json
+!data/example.snapshot.json
+
+# Built output. dist/index.plain.html embeds the raw snapshot.
+dist/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+passphrase.txt
+
+# Junk
+node_modules/
+.DS_Store
+*.log

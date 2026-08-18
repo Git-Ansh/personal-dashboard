@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<title>Personal Dashboard</title>
+<style>
+/*__STYLES__*/
+</style>
+</head>
+<body data-mode="__MODE__">
+
+<!-- Unlock gate: only rendered in encrypted mode -->
+<div class="wrap" id="gate" hidden>
+  <div class="panel" style="max-width:420px;margin:16vh auto 0">
+    <h2>Locked</h2>
+    <p class="psub">This dashboard is encrypted. Enter the passphrase to decrypt it in your browser — nothing is sent anywhere.</p>
+    <form id="gate-form" autocomplete="off">
+      <input id="pass" type="password" placeholder="Passphrase" autocomplete="current-password"
+        style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--ring);
+               background:var(--surface-2);color:var(--ink);font:inherit;margin-bottom:10px">
+      <button type="submit" style="width:100%">Unlock</button>
+    </form>
+    <div id="gate-err" style="color:var(--critical);font-size:13px;margin-top:10px" hidden></div>
+  </div>
+</div>
+
+<div class="wrap" id="app" hidden></div>
+
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+/*__APP__*/
+</script>
+</body>
+</html>
