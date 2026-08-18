@@ -67,18 +67,27 @@ Be clear-eyed about this:
 
 Ranked, most to least defensible:
 
-1. **Don't publish it.** The dashboard is delivered to you directly every day
-   and persists privately. A public URL adds convenience, not capability.
-2. **Host behind real authentication** — a platform with password protection or
-   SSO in front of the deployment. This gives you revocation, which encryption
-   on a public host does not.
+1. **Host behind real authentication.** On Vercel's Hobby plan this means
+   Vercel Authentication + Standard Protection, deployed to the **preview**
+   target — see [DEPLOYING.md](DEPLOYING.md). Free, and it gives you
+   revocation, which encryption on a public host cannot. This is the chosen
+   approach for this project.
+2. **Don't publish it.** The dashboard is delivered directly every day and
+   persists privately. A public URL adds convenience, not capability.
 3. **Publish the encrypted build** with a long random passphrase, accepting the
-   offline-brute-force and retroactive-exposure trade-offs above.
-4. **Publish the demo build** (`npm run build:demo`) so the project is
-   presentable publicly with placeholder data, and keep the real one private.
+   offline-brute-force and retroactive-exposure trade-offs above. Reasonable
+   only if options 1 and 2 are both unavailable.
+4. **Publish the demo build** (`npm run build:demo`) with placeholder data.
 
-Option 4 composes well with 1 or 2: the repository and a working demo stay
-public and portfolio-friendly, while the real data never leaves a private path.
+Option 4 composes with 1: the repository and a working demo stay public and
+portfolio-friendly, while the real data sits behind authentication.
+
+## The trap to avoid
+
+On Hobby, a **production** deployment is public and cannot be protected — only
+preview and generated deployment URLs fall under Standard Protection. Running
+`vercel --prod` on this project would publish your inbox and job search to an
+open URL. `npm run deploy` refuses to do it; do not work around that.
 
 ## Before every push
 

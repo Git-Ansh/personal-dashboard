@@ -42,4 +42,5 @@ accident, and `npm run check` fails loudly if either ever gets staged. Run
 
 **Do not publish `dist/index.plain.html` anywhere.** Publish either the
 encrypted build or the demo build. See [`docs/SECURITY.md`](docs/SECURITY.md)
-for what the encryption actually protects against — and what it does not.
+for what the encryption actually protects against — and what it does not, and
+[`docs/DEPLOYING.md`](docs/DEPLOYING.md) for how the real dashboard is hosted.
